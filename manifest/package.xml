@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- Apex -->
+    <types>
+        <members>CaseTriggerHandler</members>
+        <members>CaseTriggerHandlerTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>CaseTrigger</members>
+        <name>ApexTrigger</name>
+    </types>
+
+    <!-- Custom fields -->
+    <types>
+        <members>Case.Category__c</members>
+        <members>Case.SLA_Due_Date__c</members>
+        <members>Case.SLA_Breached__c</members>
+        <members>Case.Resolution_Notes__c</members>
+        <members>Account.Open_Cases__c</members>
+        <name>CustomField</name>
+    </types>
+
+    <!-- Case Status picklist values -->
+    <types>
+        <members>CaseStatus</members>
+        <name>StandardValueSet</name>
+    </types>
+
+    <!-- Record types and support processes -->
+    <types>
+        <members>Case.Technical_Support</members>
+        <members>Case.Billing_Support</members>
+        <name>RecordType</name>
+    </types>
+    <types>
+        <members>Case.Technical Support Process</members>
+        <members>Case.Billing Support Process</members>
+        <name>BusinessProcess</name>
+    </types>
+
+    <!-- Page layouts -->
+    <types>
+        <members>Case-Technical Case Layout</members>
+        <members>Case-Billing Case Layout</members>
+        <members>Account-Account Layout</members>
+        <name>Layout</name>
+    </types>
+
+    <!-- Validation rule -->
+    <types>
+        <members>Case.Resolution_Notes_Required_To_Close</members>
+        <name>ValidationRule</name>
+    </types>
+
+    <!-- Flows -->
+    <types>
+        <members>Case_Set_SLA_Due_Date</members>
+        <members>Case_SLA_Breach_Escalation</members>
+        <name>Flow</name>
+    </types>
+
+    <!-- Queues and rules -->
+    <types>
+        <members>Technical_Support_Queue</members>
+        <members>Billing_Support_Queue</members>
+        <name>Queue</name>
+    </types>
+    <types>
+        <members>Case</members>
+        <name>AssignmentRules</name>
+    </types>
+    <types>
+        <members>Case</members>
+        <name>AutoResponseRules</name>
+    </types>
+
+    <!-- Email template -->
+    <types>
+        <members>unfiled$public/Case_Received_Acknowledgement</members>
+        <name>EmailTemplate</name>
+    </types>
+
+    <!-- Support settings (Show Closed Statuses, Web-to-Case defaults) -->
+    <types>
+        <members>Case</members>
+        <name>Settings</name>
+    </types>
+
+    <!-- Reports and dashboards: retrieve these with the Org Browser,
+         because Lightning report API names get a random suffix -->
+
+    <version>64.0</version>
+</Package>

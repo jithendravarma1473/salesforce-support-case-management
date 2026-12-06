@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechAssist Support - Contact Us</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f3f4f6; color: #1f2937; padding: 24px;
+  }
+  .card {
+    background: #fff; width: 100%; max-width: 520px; border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.08); padding: 32px;
+  }
+  h1 { margin: 0 0 4px; font-size: 22px; color: #0b5cab; }
+  p.sub { margin: 0 0 24px; color: #6b7280; font-size: 14px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 16px 0 6px; }
+  .req { color: #c23934; }
+  input[type=text], input[type=email], select, textarea {
+    width: 100%; padding: 10px 12px; font-size: 14px; border: 1px solid #d1d5db;
+    border-radius: 8px; background: #fff; font-family: inherit;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #0b5cab33; border-color: #0b5cab; }
+  .row { display: flex; gap: 12px; }
+  .row > div { flex: 1; }
+  button {
+    margin-top: 24px; width: 100%; padding: 12px; font-size: 15px; font-weight: 600;
+    color: #fff; background: #0b5cab; border: 0; border-radius: 8px; cursor: pointer;
+  }
+  button:hover { background: #084a8a; }
+  .note { margin-top: 14px; font-size: 12px; color: #9ca3af; text-align: center; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>TechAssist Support</h1>
+  <p class="sub">Tell us what's wrong and we'll get back to you. You'll get a confirmation email with your case number.</p>
+
+  <form action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8&orgId=00DQy000012loFp" method="POST">
+    <input type="hidden" name="orgid" value="00DQy000012loFp">
+    <input type="hidden" name="retURL" value="https://www.google.com">
+
+    <!-- Uncomment the two lines below to get an error email if the submission fails -->
+    <!-- <input type="hidden" name="debug" value="1"> -->
+    <!-- <input type="hidden" name="debugEmail" value="jithendravarma1438@gmail.com"> -->
+
+    <div class="row">
+      <div>
+        <label for="name">Your name <span class="req">*</span></label>
+        <input id="name" name="name" type="text" maxlength="80" required>
+      </div>
+      <div>
+        <label for="email">Email <span class="req">*</span></label>
+        <input id="email" name="email" type="email" maxlength="80" required>
+      </div>
+    </div>
+
+    <label for="recordType">What do you need help with? <span class="req">*</span></label>
+    <select id="recordType" name="recordType" required>
+      <option value="">-- Select --</option>
+      <option value="012Qy00000DdqGz">Technical problem</option>
+      <option value="012Qy00000DdqP3">Billing or payment</option>
+    </select>
+
+    <label for="00NQy00002BmgNN">Category <span class="req">*</span></label>
+    <select id="00NQy00002BmgNN" name="00NQy00002BmgNN" title="Category" required>
+      <option value="">-- Select a type first --</option>
+    </select>
+
+    <label for="subject">Subject <span class="req">*</span></label>
+    <input id="subject" name="subject" type="text" maxlength="80" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" placeholder="Steps to reproduce, error messages, invoice numbers..."></textarea>
+
+    <button type="submit" name="submit">Submit request</button>
+    <div class="note">Demo form for the TechAssist Support Case Management project</div>
+  </form>
+</div>
+
+<script>
+  // Show only the Category values allowed for each record type
+  var categories = {
+    "012Qy00000DdqGz": ["Technical", "Account Access", "General"], // Technical Support
+    "012Qy00000DdqP3": ["Billing", "General"]                     // Billing Support
+  };
+  var rt = document.getElementById("recordType");
+  var cat = document.getElementById("00NQy00002BmgNN");
+  rt.addEventListener("change", function () {
+    cat.innerHTML = "";
+    var values = categories[rt.value];
+    if (!values) {
+      cat.add(new Option("-- Select a type first --", ""));
+      return;
+    }
+    cat.add(new Option("-- Select --", ""));
+    values.forEach(function (v) { cat.add(new Option(v, v)); });
+  });
+</script>
+</body>
+</html>

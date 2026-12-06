@@ -1,0 +1,10 @@
+Hi {!Case.SuppliedName},
+
+Thanks for contacting TechAssist Support. We've logged your request:
+
+Case Number: {!Case.CaseNumber}
+Subject: {!Case.Subject}
+
+Our team will get back to you soon.
+
+TechAssist Support
