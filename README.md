@@ -71,6 +71,14 @@ Case Status values: **New → Working → Waiting on Customer → Escalated → 
 - Re-reads the case (Get Records) so cases closed in the meantime are skipped
 - If still open: sets `SLA_Breached__c` and `IsEscalated` to true, then emails the support manager
 
+### SLA breach notifications
+When an open case passes its SLA Due Date, the `Case - SLA Breach Escalation` flow marks it **Escalated**, ticks **SLA Breached**, emails the support manager, and sends a **Custom Notification** (`SLA_Breach_Alert`) to the case owner in the Salesforce bell and the mobile app. Clicking the notification opens the case.
+
+![SLA breach notification](screenshots/sla-notification.jpg)
+
+### Troubleshooting: email deliverability (DKIM)
+During testing, Gmail rejected the SLA alert email with `550 5.7.30 DKIM authentication didn't pass`. The org sends email "from" a gmail.com address, which Salesforce cannot sign with DKIM. I confirmed this with **Setup → Test Deliverability**: Salesforce's own system email arrived, but the user email did not. Because a Developer org cannot verify a domain it doesn't own, I added the Custom Notification as a reliable in-app alert. In production, the fix is to verify the company's sending domain with DKIM keys and send from an Organization-Wide Email Address.
+
 ### Data quality
 
 - **Validation rule `Resolution_Notes_Required_To_Close`:**

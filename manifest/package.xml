@@ -74,6 +74,10 @@
         <members>Case</members>
         <name>AutoResponseRules</name>
     </types>
+    <types>
+        <members>SLA_Breach_Alert</members>
+        <name>CustomNotificationType</name>
+    </types>
 
     <!-- Email template -->
     <types>
